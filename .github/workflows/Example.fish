@@ -1,4 +1,3 @@
-
 #!/usr/bin/env fish
 
 set -g APP_STATUS "정상 작동"
