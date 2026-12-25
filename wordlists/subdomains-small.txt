@@ -18,3 +18,7 @@ m
 beta
 docs
 support
+gateway
+internal
+old
+backup

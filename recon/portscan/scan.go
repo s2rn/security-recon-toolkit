@@ -1,15 +1,11 @@
 package main
 
 import (
-	"flag"
-	"fmt"
 	"net"
-	"os"
 	"sort"
 	"strconv"
 	"strings"
 	"sync"
-	"time"
 )
 
 func expandPorts(spec string) []int {
@@ -39,31 +35,20 @@ func expandPorts(spec string) []int {
 	return out
 }
 
-func main() {
-	host := flag.String("host", "", "")
-	ports := flag.String("ports", "1-1024", "")
-	workers := flag.Int("workers", 200, "")
-	timeout := flag.Duration("timeout", 800*time.Millisecond, "")
-	flag.Parse()
-
-	if *host == "" {
-		fmt.Fprintln(os.Stderr, "usage: portscan -host <target> [-ports 1-1024] [-workers 200] [-timeout 800ms]")
-		os.Exit(1)
-	}
-
-	targets := expandPorts(*ports)
+func scan(c config) []int {
+	targets := expandPorts(c.ports)
 	jobs := make(chan int)
 	var mu sync.Mutex
 	var open []int
 	var wg sync.WaitGroup
 
-	for i := 0; i < *workers; i++ {
+	for i := 0; i < c.workers; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
 			for p := range jobs {
-				addr := net.JoinHostPort(*host, strconv.Itoa(p))
-				conn, err := net.DialTimeout("tcp", addr, *timeout)
+				addr := net.JoinHostPort(c.host, strconv.Itoa(p))
+				conn, err := net.DialTimeout("tcp", addr, c.timeout)
 				if err == nil {
 					conn.Close()
 					mu.Lock()
@@ -79,9 +64,6 @@ func main() {
 	}
 	close(jobs)
 	wg.Wait()
-
 	sort.Ints(open)
-	for _, p := range open {
-		fmt.Printf("%s:%d open\n", *host, p)
-	}
+	return open
 }
