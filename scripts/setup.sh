@@ -10,6 +10,8 @@ for d in recon/* web/* network/* crypto/* reporting/*; do
 	fi
 done
 gcc -O2 -Wall -o "$root/bin/sockcheck" "$root/c/sockcheck/sockcheck.c"
+g++ -O2 -Wall -std=c++17 -pthread -o "$root/bin/portsweep" "$root/cpp/portsweep/portsweep.cpp"
 rustc --edition 2021 -O "$root/rust/entropycalc/src/main.rs" -o "$root/bin/entropycalc"
 nasm -f elf64 "$root/asm/xorstream.asm" -o /tmp/xorstream.o
 ld /tmp/xorstream.o -o "$root/bin/xorstream"
+javac -d "$root/bin" "$root/java/headerprobe/HeaderProbe.java"
