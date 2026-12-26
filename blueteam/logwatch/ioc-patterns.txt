@@ -1,0 +1,16 @@
+failed password
+authentication failure
+invalid user
+permission denied
+segmentation fault
+sql syntax.*error
+union select
+\.\./\.\./
+<script[^>]*>
+powershell -enc
+curl .*\| ?sh
+wget .*\| ?sh
+base64 -d
+nc -e
+/etc/passwd
+chmod \+x

@@ -1,0 +1,9 @@
+eicar-test-string|X5O!P%@AP[4\PZX54(P^)7CC)7}
+mz-dos-stub|This program cannot be run in DOS mode
+embedded-php-eval|eval(base64_decode(
+embedded-powershell|FromBase64String(
+webshell-marker|c99shell
+webshell-marker2|r57shell
+suspicious-exec|Runtime.getRuntime().exec(
+suspicious-exec2|ProcessBuilder(
+reverse-shell-marker|/bin/sh -i
