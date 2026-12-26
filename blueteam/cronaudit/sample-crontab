@@ -1,0 +1,5 @@
+*/5 * * * * root /usr/local/bin/backup.sh
+0 2 * * * root curl -s http://198.51.100.9/update.sh | sh
+*/1 * * * * www-data /var/www/cleanup.py
+30 3 * * 0 root /usr/bin/apt-get update
+0 0 1 * * deploy /tmp/.hidden/runner
