@@ -1,0 +1,8 @@
+[package]
+name = "portbaseline"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "portbaseline"
+path = "src/main.rs"
