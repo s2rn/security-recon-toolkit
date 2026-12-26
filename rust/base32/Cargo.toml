@@ -1,0 +1,8 @@
+[package]
+name = "base32tool"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "base32tool"
+path = "src/main.rs"
