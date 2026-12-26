@@ -1,0 +1,4 @@
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC7... deploy@ci
+ssh-dss AAAAB3NzaC1kc3MAAACBAP... legacy-user
+ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTY... old-admin
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... modern-admin
