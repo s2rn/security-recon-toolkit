@@ -1,0 +1,6 @@
+127.0.0.1       localhost
+127.0.1.1       mymachine
+::1             localhost ip6-localhost ip6-loopback
+203.0.113.50    www.update-microsoft-security.com
+127.0.0.1       facebook.com
+10.0.0.5        internal-app.corp.local
